@@ -1,0 +1,62 @@
+.card-tour
+    height: 52rem
+    perspective: 150rem
+    -moz-perspective: 150rem
+    position: relative
+    &__side
+        height: 52rem
+        transition: all .7s ease-out
+        color: #fff
+        position: absolute
+        top: 0
+        left: 0
+        width: 100%
+        backface-visibility: hidden
+        box-shadow: $box-shadow
+        &_front
+
+        &_back
+            background: green
+            transform: rotateY(180deg)
+            background: linear-gradient(120deg, rgba($color-brown-light, 0.7) 0.03%, rgba($color-brown-dark, 0.7) 99.94%)
+    &:hover &__side_front
+        transform: rotateY(-180deg)
+    &:hover &__side_back
+        transform: rotateY(0deg)
+    &__img
+        background-blend-mode: hard-light
+        height: 21rem
+        background: $color-brown-light url(../img/card-1.jpg) center / cover no-repeat
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 80%)
+    &__title
+        font-size: 2.8rem
+        letter-spacing: 0.2rem
+        text-transform: uppercase
+        font-weight: 300
+        text-align: right
+        position: absolute
+        top: 17rem
+        right: 0
+    &__span
+        padding: 1rem 2rem .3rem 2rem
+        background: linear-gradient(90deg, $color-brown-light, $color-brown-dark)
+        &_1
+        &_2
+            position: absolute
+            right: 0
+            top: 3.4rem
+            padding-bottom: 1rem
+            padding-top: 0
+    &__descr
+        ul
+            list-style: none
+            width: 75%
+            margin: 0 auto
+            li
+                font-size: $font-size-paragraph
+                letter-spacing: 0.2rem
+                color: $color-grey
+                border-bottom: 1px solid $color-grey
+                text-align: center
+                &:not(:last-child)
+                    margin-bottom: 2rem
